@@ -1,44 +1,33 @@
+import { StorySeam } from "@/components/experience/StorySeam";
 import { approach } from "@/content/site";
+import styles from "./ApproachSection.module.css";
 
 export function ApproachSection() {
   return (
-    <section
-      className="approach section-space"
-      id="abordagem"
-      aria-labelledby="approach-title"
-    >
-      <div className="shell">
-        <div className="approach-heading" data-reveal>
-          <p className="eyebrow">TECNOLOGIA É MEIO. EVOLUÇÃO É O FIM.</p>
-          <h2 id="approach-title">
-            O futuro não precisa
-            <br />
-            ser uma <span>caixa-preta.</span>
-          </h2>
-          <p>
-            Uma abordagem que começa com boas perguntas
-            <br className="desktop-break" /> e mantém as pessoas no centro das
-            respostas.
+    <section className={styles.section} id="abordagem" aria-labelledby="approach-title">
+      <StorySeam tone="method" />
+      <div className={styles.shell}>
+        <header className={styles.heading}>
+          <p className={styles.index}>Metodologia</p>
+          <h2 id="approach-title">O futuro não precisa<br /> ser uma <span>caixa-preta.</span></h2>
+          <p className={styles.intro}>
+            Uma abordagem que começa com boas perguntas e mantém as pessoas no centro das respostas.
           </p>
-        </div>
-        <div className="approach-steps">
-          {approach.map((item) => (
-            <article key={item.tag} data-reveal>
-              <div className="approach-step-top">
-                <span className="approach-marker" aria-hidden="true" />
-                <span>{item.tag}</span>
+        </header>
+        <ol className={styles.route} data-method-route aria-label="Etapas da metodologia">
+          {approach.map((item, index) => (
+            <li key={item.tag} data-method-step>
+              <span className={styles.node} aria-hidden="true" />
+              <div data-method-copy>
+                <p className={styles.step} aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+                <h3>{item.tag}</h3>
+                <p className={styles.summary}>{item.title} {item.description}</p>
               </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+            </li>
           ))}
-        </div>
-        <div className="approach-bottom">
-          <span>Clareza para experimentar.</span>
-          <span>Critério para evoluir.</span>
-          <span>Espaço para o humano.</span>
-        </div>
+        </ol>
       </div>
+      <div className={styles.exit} data-story-tail="contact" aria-hidden="true" />
     </section>
   );
 }

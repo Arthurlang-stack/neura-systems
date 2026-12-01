@@ -1,7 +1,7 @@
 export const navigation = [
   { label: "Soluções", href: "#solucoes" },
-  { label: "Experimente", href: "#simulacao" },
-  { label: "Nossa abordagem", href: "#abordagem" },
+  { label: "Tecnologia", href: "#tecnologias" },
+  { label: "Aplicações", href: "#aplicacoes" },
 ] as const;
 
 export const solutions = [

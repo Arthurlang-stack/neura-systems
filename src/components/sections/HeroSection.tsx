@@ -1,60 +1,29 @@
-import { NeuralExperience } from "@/components/experience/NeuralExperience";
-import { PlayIcon } from "@/components/ui/Icons";
+"use client";
 
 export function HeroSection() {
   return (
-    <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <div className="hero-grid" aria-hidden="true" />
+    <section className="hero hero-redesign" id="inicio" aria-labelledby="hero-title" onPointerMove={(event) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const box = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--mx", `${(event.clientX - box.left) / box.width - .5}`);
+      event.currentTarget.style.setProperty("--my", `${(event.clientY - box.top) / box.height - .5}`);
+    }}>
+      <div className="hero-art" aria-hidden="true" />
       <div className="shell hero-main">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="small-line" /> INTELIGÊNCIA COM DIREÇÃO
-          </p>
-          <h1 id="hero-title">
-            O próximo
-            <br />
-            salto é<br />
-            <span>inteligente.</span>
-          </h1>
-          <p className="hero-description">
-            Entre o que sua empresa é e o que ela pode ser,
-            <br className="desktop-break" /> existe um novo jeito de conectar as
-            coisas.
-          </p>
-          <div className="hero-actions flex flex-wrap items-center gap-4">
-            <a className="button button-primary" href="#solucoes">
-              Explore as possibilidades
-            </a>
-            <a className="button button-text" href="#simulacao">
-              <PlayIcon /> Veja em ação
-            </a>
+          <p className="hero-kicker"><span /> INTELIGÊNCIA ARTIFICIAL APLICADA</p>
+          <h1 id="hero-title">Inteligência que<br /> transforma o<br /> futuro.</h1>
+          <p className="hero-description">Conectamos inteligência artificial, automação<br className="desktop-break" /> e dados para resolver desafios reais de negócios.</p>
+          <div className="hero-actions">
+            <a className="hero-primary" href="#solucoes" onPointerMove={(event) => { const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`); }}>Explore nossas soluções <span aria-hidden="true">↗</span></a>
+            <a className="hero-secondary" href="#tecnologias">Conheça a tecnologia <span aria-hidden="true">⟶</span></a>
           </div>
         </div>
-        <NeuralExperience />
-        <div className="hero-caption">
-          <span className="caption-rule" />
-          <p>
-            Aprendizado e lógica.
-            <br />
-            <span>Uma nova perspectiva.</span>
-          </p>
-        </div>
+        <div className="hero-note note-top" aria-hidden="true">REDE NEURO-SIMBÓLICA<br />Φ = f₀(x, s)<span /></div>
+        <div className="hero-note note-right" aria-hidden="true">NEURAL<br />SIMBÓLICO<br />DADOS</div>
+        <div className="hero-note note-bottom" aria-hidden="true">INFERÊNCIA HÍBRIDA<br />P(y | x, s)<span /></div>
       </div>
-      <div className="shell hero-bottom">
-        <p>
-          Complexidade conectada.
-          <br />
-          <strong>Possibilidades ampliadas.</strong>
-        </p>
-        <div className="hero-disciplines">
-          <span>Inteligência artificial</span>
-          <span>Automação empresarial</span>
-          <span>Análise de dados</span>
-        </div>
-        <span className="scroll-indicator" aria-hidden="true">
-          <i />
-        </span>
-      </div>
+      <div className="shell hero-redesign-bottom"><p><b>01</b><span>/</span> INTELIGÊNCIA EM MOVIMENTO</p><a href="#solucoes" className="hero-scroll"><i />ROLE PARA EXPLORAR</a><span className="hero-ticks" aria-hidden="true">╵ ╵ ╵ ╵ ╵ ╵ ╵ ╵ ╵</span></div>
     </section>
   );
 }

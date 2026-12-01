@@ -1,42 +1,22 @@
+import { StorySeam } from "@/components/experience/StorySeam";
 import { DataSimulation } from "@/components/simulation/DataSimulation";
+import styles from "@/components/simulation/NeuralLab.module.css";
 
 export function SimulationSection() {
   return (
-    <section
-      className="simulation-section section-space"
-      id="simulacao"
-      aria-labelledby="simulation-title"
-    >
-      <div className="shell">
-        <div className="section-heading" data-reveal>
-          <p className="eyebrow">DO SINAL AO SENTIDO</p>
-          <div className="heading-split">
-            <h2 id="simulation-title">
-              Inteligência que você
-              <br />
-              pode <span className="text-accent">acompanhar.</span>
-            </h2>
-            <p>
-              Entre, explore, experimente.
-              <br />
-              Veja como informações podem ganhar contexto em um fluxo
-              transparente.
-            </p>
+    <section className={styles.section} id="simulacao" aria-labelledby="simulation-title">
+      <StorySeam tone="laboratory" />
+      <div className={styles.shell}>
+        <header className={styles.heading}>
+          <div>
+            <p className={styles.index}>03 / Tecnologia</p>
+            <h2 id="simulation-title">Por dentro da<br /> inteligência.</h2>
           </div>
-        </div>
+          <p className={styles.intro}>Explore como os dados se transformam em decisões.</p>
+        </header>
         <DataSimulation />
-        <div className="simulation-afterword">
-          <span>
-            Você vê o caminho.
-            <br />
-            <strong>Você mantém a decisão.</strong>
-          </span>
-          <p>
-            A tecnologia organiza as possibilidades.
-            <br />O olhar humano dá a direção.
-          </p>
-        </div>
       </div>
+      <span className="story-tail" data-story-tail="applications" aria-hidden="true" />
     </section>
   );
 }

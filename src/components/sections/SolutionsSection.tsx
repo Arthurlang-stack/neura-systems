@@ -1,143 +1,52 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import { StorySeam } from "@/components/experience/StorySeam";
 import { solutions } from "@/content/site";
-import { BrandMark } from "@/components/ui/Brand";
-import { SparkIcon } from "@/components/ui/Icons";
 
-const mobileQuery = "(max-width: 899px)";
-function subscribeToLayout(callback: () => void) {
-  const media = window.matchMedia(mobileQuery);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
+const cards = [
+  { image: "artificial-intelligence.png", label: "INTELIGÊNCIA ARTIFICIAL", title: <>IA que resolve<br />problemas reais.</>, description: "Modelos avançados e soluções sob medida para aumentar eficiência, precisão e inovação no seu negócio.", annotations: ["PROCESSAMENTO DE PADRÕES", "APRENDIZADO CONTÍNUO", "MODELOS ADAPTATIVOS"] },
+  { image: "automation.png", label: "AUTOMAÇÃO EMPRESARIAL", title: <>Processos mais<br />inteligentes e ágeis.</>, description: "Automatize operações, integre sistemas e libere o potencial da sua equipe para o que realmente importa.", annotations: ["ORQUESTRAÇÃO DE PROCESSOS", "INTEGRAÇÃO DE SISTEMAS"] },
+  { image: "data-analysis.png", label: "ANÁLISE DE DADOS", title: <>Dados que<br />geram decisão.</>, description: "Transforme grandes volumes de dados em insights práticos e confiáveis para decisões mais estratégicas.", annotations: ["EXTRAÇÃO DE INSIGHTS", "SUPORTE À DECISÃO"] },
+];
 export function SolutionsSection() {
-  const horizontal = useSyncExternalStore(subscribeToLayout, () => window.matchMedia(mobileQuery).matches, () => false);
-  const [selected, setSelected] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const solution = solutions[selected];
-  function keyboard(event: KeyboardEvent, index: number) {
-    let next = index;
-    if (event.key === "ArrowDown" || event.key === "ArrowRight")
-      next = (index + 1) % solutions.length;
-    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
-      next = (index + solutions.length - 1) % solutions.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = solutions.length - 1;
-    else return;
-    event.preventDefault();
-    setSelected(next);
-    tabs.current[next]?.focus();
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const anchorTimer = useRef(0);
+
+  useEffect(() => () => {
+    window.clearTimeout(anchorTimer.current);
+    delete document.documentElement.dataset.solutionsResizing;
+  }, []);
+
+  function toggle(id: string) {
+    if (window.matchMedia("(width < 740px)").matches) {
+      // Keep the pressed control in place while the outgoing/incoming panels and
+      // downstream ScrollTriggers settle. This leaves touch scrolling native.
+      const root = document.documentElement;
+      root.dataset.solutionsResizing = "";
+      window.clearTimeout(anchorTimer.current);
+      anchorTimer.current = window.setTimeout(() => {
+        delete root.dataset.solutionsResizing;
+      }, 650);
+    }
+    setExpanded(current => current === id ? null : id);
   }
-  return (
-    <section
-      id="solucoes"
-      className="solutions section-space"
-      aria-labelledby="solutions-title"
-    >
-      <div className="shell">
-        <div className="section-heading" data-reveal>
-          <p className="eyebrow">POSSIBILIDADES CONCRETAS</p>
-          <div className="heading-split">
-            <h2 id="solutions-title">
-              Grandes ideias.
-              <br />
-              <span className="text-muted">Aplicações reais.</span>
-            </h2>
-            <p>
-              Cada empresa tem seus desafios.
-              <br />A inteligência começa quando a tecnologia encontra o
-              contexto certo.
-            </p>
-          </div>
-        </div>
-        <div className="solutions-layout" data-reveal>
-          <div
-            className="solution-tabs"
-            role="tablist"
-            aria-label="Áreas de solução"
-            aria-orientation={horizontal ? "horizontal" : "vertical"}
-          >
-            {solutions.map((item, i) => (
-              <button
-                key={item.id}
-                ref={(element) => {
-                  tabs.current[i] = element;
-                }}
-                type="button"
-                role="tab"
-                id={`solution-tab-${item.id}`}
-                aria-controls={`solution-panel-${item.id}`}
-                aria-selected={selected === i}
-                tabIndex={selected === i ? 0 : -1}
-                onKeyDown={(event) => keyboard(event, i)}
-                onClick={() => setSelected(i)}
-              >
-                <span
-                  className={`solution-glyph glyph-${i}`}
-                  aria-hidden="true"
-                >
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span>
-                  <strong>{item.title}</strong>
-                  <small>{item.short}</small>
-                </span>
-                <span className="tab-plus" aria-hidden="true">
-                  {selected === i ? "−" : "+"}
-                </span>
-              </button>
-            ))}
-          </div>
-          <div
-            className="solution-panel"
-            id={`solution-panel-${solution.id}`}
-            role="tabpanel"
-            aria-labelledby={`solution-tab-${solution.id}`}
-            tabIndex={0}
-            key={solution.id}
-          >
-            <div
-              className={`solution-visual solution-visual-${selected}`}
-              aria-hidden="true"
-            >
-              <div className="visual-grid" />
-              <div className="solution-orbit orbit-one" />
-              <div className="solution-orbit orbit-two" />
-              <div className="solution-orbit orbit-three" />
-              <div className="solution-core">
-                <BrandMark />
-              </div>
-              <span className="visual-input">{solution.input}</span>
-              <span className="visual-output">{solution.output}</span>
-              <span className="visual-node node-left" />
-              <span className="visual-node node-right" />
-            </div>
-            <div className="solution-detail">
-              <span className="detail-kicker">
-                <SparkIcon /> {solution.process}
-              </span>
-              <p>{solution.description}</p>
-              <ul className="application-tags">
-                {solution.applications.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="solution-example">
-                <span>UMA POSSIBILIDADE</span>
-                <p>{solution.example}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className="section-footnote">
-          Aplicações conceituais. Cada solução começa pela análise do contexto e
-          da viabilidade.
-        </p>
+  return <section id="solucoes" data-handoff-solutions className="solutions solutions-redesign" aria-labelledby="solutions-title">
+    <StorySeam tone="network" />
+    <div className="shell solutions-shell">
+      <div className="solutions-heading">
+        <div><p className="solutions-index">02 / SOLUÇÕES</p><h2 id="solutions-title">Inteligência aplicada.<br />Impacto real.</h2></div>
+        <p className="solutions-intro">Tecnologia para transformar<br />processos, decisões e possibilidades.</p>
       </div>
-    </section>
-  );
+      <div className="solutions-cards">
+        {cards.map((card, index) => { const item = solutions[index]; const open = expanded === item.id; return <article key={item.id} className={`solution-card solution-card-${index}`} onPointerMove={event => { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; const box = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--px", `${(event.clientX - box.left) / box.width * 100}%`); event.currentTarget.style.setProperty("--py", `${(event.clientY - box.top) / box.height * 100}%`); event.currentTarget.style.setProperty("--rx", `${((event.clientY - box.top) / box.height - .5) * -2}deg`); event.currentTarget.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - .5) * 2}deg`); }} onPointerLeave={event => { event.currentTarget.style.setProperty("--rx", "0deg"); event.currentTarget.style.setProperty("--ry", "0deg"); }}>
+          <div className="solution-card-art" style={{ backgroundImage: `url('/images/${card.image}')` }} aria-hidden="true" />
+          <div className="solution-card-content"><p className="solution-card-label">{card.label}</p><h3>{card.title}</h3><p className="solution-card-description">{card.description}</p><button type="button" className="solution-expand" aria-expanded={open} aria-controls={`solution-details-${item.id}`} onClick={() => toggle(item.id)}><span aria-hidden="true">{open ? "−" : "↗"}</span><span className="sr-only">{open ? "Fechar detalhes de" : "Ver detalhes de"} {item.title}</span></button></div>
+          <div className="solution-annotations" aria-hidden="true">{card.annotations.map(a => <span key={a}>{a}</span>)}</div>
+          <div id={`solution-details-${item.id}`} className="solution-card-details" aria-hidden={!open} inert={!open}><div className="solution-details-clip"><div className="solution-details-content"><p>{item.description}</p><ul>{item.applications.map(a => <li key={a}>{a}</li>)}</ul><p>{item.example}</p></div></div></div>
+        </article>; })}
+      </div>
+    </div>
+    <span className="story-tail" data-story-tail="laboratory" aria-hidden="true" />
+  </section>;
 }

@@ -3,7 +3,7 @@
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { CheckIcon } from "@/components/ui/Icons";
 
-type Field = "name" | "email" | "message";
+type Field = "name" | "email" | "interest" | "message";
 type Errors = Partial<Record<Field, string>>;
 const subscribe = () => () => {};
 
@@ -33,6 +33,7 @@ export function DemoContactForm() {
         .typeMismatch
     )
       next.email = "Informe um endereço de e-mail válido.";
+    if (!data.get("interest")) next.interest = "Selecione uma área de interesse.";
     if (message.length < 10)
       next.message = "Descreva sua ideia com pelo menos dez caracteres.";
     setErrors(next);
@@ -90,17 +91,13 @@ export function DemoContactForm() {
           aria-describedby="form-notice"
         >
           <fieldset disabled={!hydrated}>
-            <div className="form-heading">
-              <span>CONTE SUA IDEIA</span>
-              <span>Formulário demonstrativo</span>
-            </div>
-            <p id="form-notice" className="form-notice">
+              <p id="form-notice" className="form-notice">
               Experimente com dados fictícios. Nada será enviado ou armazenado.
             </p>
             <div className="form-row">
               <div className="form-field">
                 <label htmlFor="contact-name">
-                  Seu nome <span>(obrigatório)</span>
+                  Nome <span>(obrigatório)</span>
                 </label>
                 <input
                   id="contact-name"
@@ -141,20 +138,28 @@ export function DemoContactForm() {
                 )}
               </div>
             </div>
-            <div className="form-field">
-              <label htmlFor="contact-interest">
-                O que você quer explorar?
-              </label>
-              <select id="contact-interest" name="interest">
-                <option>Inteligência artificial</option>
-                <option>Automação empresarial</option>
-                <option>Análise de dados</option>
-                <option>Ainda estou descobrindo</option>
-              </select>
+            <div className="form-row">
+              <div className="form-field">
+                <label htmlFor="contact-company">Empresa <span>(opcional)</span></label>
+                <input id="contact-company" name="company" autoComplete="off" maxLength={120} />
+              </div>
+              <div className="form-field">
+                <label htmlFor="contact-interest">Área de interesse <span>(obrigatório)</span></label>
+                <select id="contact-interest" name="interest" defaultValue="" required
+                  aria-invalid={!!errors.interest}
+                  aria-describedby={errors.interest ? "interest-error" : undefined}>
+                  <option value="" disabled>Selecione uma área</option>
+                  <option>Inteligência artificial</option>
+                  <option>Automação empresarial</option>
+                  <option>Análise de dados</option>
+                  <option>Ainda estou descobrindo</option>
+                </select>
+                {errors.interest && <p id="interest-error" className="field-error">{errors.interest}</p>}
+              </div>
             </div>
             <div className="form-field">
               <label htmlFor="contact-message">
-                Sua ideia <span>(obrigatório)</span>
+                Descrição do projeto <span>(obrigatório)</span>
               </label>
               <textarea
                 id="contact-message"
@@ -175,9 +180,8 @@ export function DemoContactForm() {
             </div>
             <div className="form-submit">
               <button className="button button-primary" type="submit">
-                Simular contato
+                Validar demonstração
               </button>
-              <span>Uma possibilidade começa aqui.</span>
             </div>
           </fieldset>
         </form>
